@@ -103,7 +103,6 @@ let query='',sort='',afford=false;
 function filtered(list){
   const n=i=>i.price==='plus'?Infinity:i.price;
   const r=list.filter(i=>i.name.toLowerCase().includes(query)&&(!afford||(!owned.has(i)&&n(i)<=coins)));
-  // Placeholder dates: an earlier place in the store list means added more recently.
   const age=i=>(i.type==='frame'?frames:bubbles).indexOf(i);
   const by={low:(a,b)=>n(a)-n(b),high:(a,b)=>n(b)-n(a),new:(a,b)=>age(a)-age(b),old:(a,b)=>age(b)-age(a)};
   if(sort)r.sort(by[sort]);
